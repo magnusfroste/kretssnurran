@@ -457,13 +457,13 @@
     if (S.valt === "brytare") S.oppen[id] = true;
     S.valt = null;
     S.startad = true;
-    kottensEvent("hint");
     ritaBricka();
     ritaTavla();
 
     var ut = utvardera(S.plac, S.oppen, S.niva);
     if (ut.lys) { klartNiva(); }
     else {
+      if (ut.typ !== "gap" && ut.typ !== "brytare") kottensEvent("hint");
       ljudFel();
       $("hjalp").textContent = ut.text;
       tala(ut.text);
@@ -479,7 +479,6 @@
     ljudTand();
     ritaHud();
     ritaTavla();
-    kottensEvent("level", S.niva);
     tala("Kretsen är sluten. Strömmen går hela vägen runt och lampan lyser.");
 
     setTimeout(function () {
@@ -493,7 +492,7 @@
       $("rutaKnapp").textContent = sista ? "Spela igen" : "Nästa nivå";
       $("ruta").hidden = false;
       $("rutaKnapp").focus();
-      kottensEvent("round_done", Math.round(100 * S.stjarnor / NIVAA.length));
+      kottensEvent("round_done", 100);
     }, 1100);
   }
 
@@ -510,6 +509,8 @@
     ritaHud();
     ritaBricka();
     ritaTavla();
+    kottensEvent("round_start");
+    kottensEvent("level", S.niva);
     setTimeout(function () { tala(nivaData(S.niva).mal); }, 260);
   }
 
@@ -539,13 +540,12 @@
       $("startskarm").hidden = true;
       $("spelet").hidden = false;
       document.body.classList.add("spelar");
-      kottensEvent("round_start");
       startaNiva(1);
     });
 
     $("rutaKnapp").addEventListener("click", function () {
       var sista = S.niva >= NIVAA.length;
-      if (sista) { S.stjarnor = 0; kottensEvent("round_start"); startaNiva(1); }
+      if (sista) { S.stjarnor = 0; startaNiva(1); }
       else startaNiva(S.niva + 1);
     });
 
