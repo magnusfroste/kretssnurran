@@ -173,7 +173,8 @@
       g.appendChild(el("rect", { x: 40, y: -19, width: 26, height: 38, rx: 6, fill: "#2b3138" }));
       g.appendChild(el("text", { x: -18, y: 8, "text-anchor": "middle", "font-size": 30, "font-weight": 700, fill: "#2b3138" }, [document.createTextNode("1,5 V")]));
       g.appendChild(el("text", { x: 53, y: 10, "text-anchor": "middle", "font-size": 26, "font-weight": 700, fill: "#fff" }, [document.createTextNode("−")]));
-      g.appendChild(el("rect", { x: -8, y: -42, width: 16, height: 12, rx: 3, fill: "#9aa3ad" }));
+      g.appendChild(el("rect", { x: -90, y: -11, width: 14, height: 22, rx: 4, fill: "#9aa3ad" }));
+      g.appendChild(el("rect", { x: -74, y: -26, width: 6, height: 52, rx: 3, fill: "#5b6673" }));
     } else if (typ === "lampa") {
       var lyser = vald === true;
       if (lyser) g.appendChild(el("circle", { cx: 0, cy: -18, r: 78, fill: "#ffe9a8", opacity: .85, class: "glow" }));
@@ -196,10 +197,13 @@
       g.appendChild(el("circle", { cx: -66, cy: 0, r: 5, fill: "#8d4d24" }));
       g.appendChild(el("circle", { cx: 66, cy: 0, r: 5, fill: "#8d4d24" }));
     } else if (typ === "gummi") {
-      g.appendChild(el("rect", { x: -76, y: -18, width: 152, height: 36, rx: 18, fill: "#4c4f57" }));
-      for (var i = -3; i <= 3; i++) {
-        g.appendChild(el("rect", { x: i * 20 - 3, y: -18, width: 6, height: 8, rx: 3, fill: "#6d727c" }));
+      /* a ribbed hose with an open end, so it reads as a hose and not a bar */
+      g.appendChild(el("rect", { x: -76, y: -18, width: 146, height: 36, rx: 18, fill: "#4c4f57" }));
+      for (var i = -3; i <= 2; i++) {
+        g.appendChild(el("rect", { x: i * 20 - 2, y: -18, width: 5, height: 36, rx: 2, fill: "#6d727c" }));
       }
+      g.appendChild(el("ellipse", { cx: 68, cy: 0, rx: 10, ry: 18, fill: "#5d616a" }));
+      g.appendChild(el("ellipse", { cx: 69, cy: 0, rx: 5, ry: 10, fill: "#23252a" }));
     }
     if (vald === "spok") g.setAttribute("opacity", "0.45");
     return g;
