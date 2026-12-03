@@ -18,5 +18,7 @@ window.__ROST = {
  "Tryck på platsen där strömbrytaren ska sitta.": "0b79019e7c",
  "Två lampor ska lysa samtidigt.": "1930d62938",
  "Tänd lampan – strömbrytaren måste vara sluten.": "5e92a5cef0",
- "Välj först en del i brickan.": "07c7caf8b8"
+ "Välj först en del i brickan.": "07c7caf8b8",
+ "Strömbrytaren är sluten.": "3aeddf6580",
+ "Strömbrytaren är öppen. Kretsen är bruten.": "0bb8d511fe"
 };
